@@ -1134,6 +1134,25 @@
       display: block;
     }
 
+    .ps-video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .ps-video {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .ps-video video {
+      width: 100%;
+      display: block;
+    }
+
     @media (max-width: 860px) {
       .ps-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -1143,6 +1162,10 @@
     @media (max-width: 540px) {
       .ps-grid {
         grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ps-video-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -1654,6 +1677,14 @@
         <div class="ps-item"><img src="assets/provas-sociais/ps-perito-10.jpg" alt="Depoimento aluno 10" data-lightbox>
         </div>
       </div>
+      <div class="ps-video-grid">
+        <div class="ps-video">
+          <video src="assets/prova-video/PROVA%20SOCIAL%2001.mp4" controls preload="metadata"></video>
+        </div>
+        <div class="ps-video">
+          <video src="assets/prova-video/PROVA%20SOCIAL%2002.mp4" controls preload="metadata"></video>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1681,9 +1712,9 @@
           <span class="price-card-badge">Disponível Agora</span>
         </div>
         <div class="price-card-body">
-          <p class="price-prefix">12x de</p>
-          <div class="price-main">R$103,40</div>
-          <p class="price-full">ou <strong>R$999,99</strong> à vista</p>
+          <p class="price-prefix">de R$ 1.899,99 por</p>
+          <div class="price-main">12x R$ 82,70</div>
+          <p class="price-full">no cartão ou <strong>R$ 799,99</strong> à vista</p>
           <div class="price-divider"></div>
           <ul class="price-features">
             <li>Análise Forense de Documentos completa</li>
