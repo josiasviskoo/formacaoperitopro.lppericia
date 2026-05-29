@@ -1444,7 +1444,7 @@
         justos
       </h1>
       <div class="hero-video fade-up delay-2">
-        <iframe src="https://www.youtube.com/embed/a70WA8STDEM"
+        <iframe id="hero-youtube" data-video-id="a70WA8STDEM"
           title="Formação Perito Pro"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -1780,6 +1780,18 @@
   </div>
 
   <script>
+    const heroYoutube = document.getElementById('hero-youtube');
+
+    if (heroYoutube) {
+      const videoId = heroYoutube.dataset.videoId;
+      const isMobile = window.matchMedia('(max-width: 767px)').matches;
+      const params = isMobile
+        ? 'controls=0&rel=0&modestbranding=1&playsinline=1'
+        : 'autoplay=1&mute=1&controls=0&rel=0&modestbranding=1&playsinline=1';
+
+      heroYoutube.src = `https://www.youtube.com/embed/${videoId}?${params}`;
+    }
+
     const images = Array.from(document.querySelectorAll('[data-lightbox]'));
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightbox-img');
