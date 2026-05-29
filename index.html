@@ -344,6 +344,26 @@
       background-clip: text;
     }
 
+    .hero-video {
+      position: relative;
+      width: min(100%, 720px);
+      aspect-ratio: 16 / 9;
+      margin: 0 auto 28px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.36);
+    }
+
+    .hero-video iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
     .hero-sub {
       font-size: 16px;
       font-weight: 300;
@@ -1423,6 +1443,12 @@
         Construa uma <span class="accent">Carreira Sólida<br>na Perícia Judicial</span> e gere renda<br>com honorários
         justos
       </h1>
+      <div class="hero-video fade-up delay-2">
+        <iframe src="https://www.youtube.com/embed/a70WA8STDEM"
+          title="Formação Perito Pro"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
       <p class="hero-sub fade-up delay-2">
         Abandone o improviso e utilize o mesmo protocolo de exames dos peritos do FBI. Com o nosso software exclusivo
         para a grafoscopia, você atua com segurança e elabora laudos fantásticos, mesmo começando do zero.
@@ -1713,7 +1739,7 @@
         </div>
         <div class="price-card-body">
           <p class="price-prefix">de R$ 1.899,99 por</p>
-          <div class="price-main" style="font-size: clamp(36px, 5vw, 52px);">12x R$ 82,70</div>
+          <div class="price-main">12x R$ 82,70</div>
           <p class="price-full">no cartão ou <strong>R$ 799,99</strong> à vista</p>
           <div class="price-divider"></div>
           <ul class="price-features">
