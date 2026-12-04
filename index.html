@@ -1190,6 +1190,154 @@
     }
 
     /* ─── PRICE CARD ─── */
+    .price-grid {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 24px;
+      margin: 40px auto 0;
+      max-width: 920px;
+    }
+
+    .price-grid .price-card {
+      margin-top: 0;
+      flex: 1 1 0;
+    }
+
+    .price-grid .price-card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .price-grid .price-card .btn-primary {
+      margin-top: auto;
+    }
+
+    .price-grid .price-prefix,
+    .price-grid .price-full {
+      text-align: left;
+      max-width: none;
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .price-grid .price-note {
+      max-width: none;
+    }
+
+    .price-grid .price-card-header {
+      gap: 12px;
+    }
+
+    .price-grid .price-card-badge {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .price-card--featured {
+      position: relative;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 0 6px rgba(200, 145, 61, 0.08), 0 0 90px rgba(200, 145, 61, 0.3);
+      transform: scale(1.04);
+      z-index: 1;
+    }
+
+    .price-card--featured .price-card-header {
+      background: linear-gradient(135deg, rgba(200, 145, 61, 0.3), rgba(200, 145, 61, 0.1));
+    }
+
+    .price-card--featured .price-card-badge {
+      font-size: 10px;
+      padding: 6px 12px;
+      background: linear-gradient(135deg, #e8c070, var(--gold));
+      box-shadow: 0 0 18px rgba(200, 145, 61, 0.5);
+    }
+
+    .price-ribbon {
+      background: linear-gradient(135deg, #a0711e, var(--gold), #e8c070);
+      color: #0a0700;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 10px 16px;
+    }
+
+    .price-savings {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: rgba(200, 145, 61, 0.1);
+      border: 1px dashed rgba(200, 145, 61, 0.5);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 22px;
+      font-size: 12px;
+      color: var(--text);
+      text-align: left;
+    }
+
+    .price-savings s,
+    .price-savings strong {
+      white-space: nowrap;
+    }
+
+    .price-savings s {
+      color: var(--muted);
+    }
+
+    .price-savings strong {
+      color: var(--gold-light);
+      font-size: 14px;
+    }
+
+    .price-card--basic {
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: none;
+    }
+
+    .price-grid .price-card--basic .btn-primary {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid rgba(200, 145, 61, 0.6);
+    }
+
+    .price-grid .price-card--basic .btn-primary:hover {
+      background: rgba(200, 145, 61, 0.1);
+    }
+
+    .price-card--basic .price-card-badge {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid rgba(200, 145, 61, 0.5);
+    }
+
+    .price-subtitle {
+      font-size: 9px;
+      color: var(--gold-light);
+      letter-spacing: 1.5px;
+      margin-top: 4px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    @media (max-width: 860px) {
+      .price-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .price-grid .price-card {
+        flex: none;
+      }
+
+      .price-card--featured {
+        transform: none;
+      }
+    }
+
     .price-card {
       display: inline-flex;
       flex-direction: column;
@@ -1727,32 +1875,67 @@
       <p>Ou dominar a ciência forense ao lado de um especialista e <strong style="color:var(--white);">construir uma
           carreira sólida e respeitada na perícia judicial.</strong></p>
       <p class="disclaimer">Ao clicar, você será direcionado à página de inscrição segura.</p>
-      <div class="price-card" id="compra">
-        <div class="price-card-header">
-          <div>
-            <div class="price-card-title">GRAFOSCOPIA E DOCUMENTOSCOPIA</div>
-            <div
-              style="font-size:9px;color:var(--gold-light);letter-spacing:1.5px;margin-top:4px;text-transform:uppercase;font-weight:600;">
-              Formação GRAFODOC Perito Pro</div>
+      <div class="price-grid" id="compra">
+        <!-- Oferta 1: Curso de Grafoscopia (menor valor) -->
+        <div class="price-card price-card--basic">
+          <div class="price-card-header">
+            <div>
+              <div class="price-card-title">GRAFOSCOPIA</div>
+              <div class="price-subtitle">Curso de Grafoscopia Perito Pro</div>
+            </div>
+            <span class="price-card-badge">Disponível Agora</span>
           </div>
-          <span class="price-card-badge">Disponível Agora</span>
+          <div class="price-card-body">
+            <p class="price-prefix">Curso individual por</p>
+            <div class="price-main">12x R$ 51,69</div>
+            <p class="price-full">no cartão ou <strong>R$ 499,99</strong> à vista</p>
+            <div class="price-divider"></div>
+            <ul class="price-features">
+              <li>Curso completo de Grafoscopia</li>
+              <li>Análise de assinaturas e identificação de fraudes</li>
+              <li>Método científico com o perito Fábio Braga</li>
+              <li>Curso 100% online</li>
+              <li>Pagamento 100% seguro</li>
+            </ul>
+            <a href="https://pay.herospark.com/perito-pro-556063" class="btn-primary">
+              Quero o Curso de Grafoscopia <span class="arr">→</span>
+            </a>
+            <p class="price-note">Ideal para começar pela análise de assinaturas</p>
+          </div>
         </div>
-        <div class="price-card-body">
-          <p class="price-prefix">de R$ 1.899,99 por</p>
-          <div class="price-main">12x R$ 82,70</div>
-          <p class="price-full">no cartão ou <strong>R$ 799,99</strong> à vista</p>
-          <div class="price-divider"></div>
-          <ul class="price-features">
-            <li>Análise Forense de Documentos completa</li>
-            <li>Software exclusivo com IA incluído</li>
-            <li>Acesso por 360 dias via app</li>
-            <li>Certificado de 160 horas ao final</li>
-            <li>Pagamento 100% seguro</li>
-          </ul>
-          <a href="https://pay.herospark.com/formacao-grafo-doc-perito-pro-503736" class="btn-primary">
-            Quero Me Inscrever Agora <span class="arr">→</span>
-          </a>
-          <p class="price-note">Curso 100% Online · Plataforma acessível para todos</p>
+
+        <!-- Oferta 2: Formação completa Grafoscopia + Documentoscopia (maior valor) -->
+        <div class="price-card price-card--featured">
+          <div class="price-ribbon">★ Mais vantajoso · Melhor custo-benefício</div>
+          <div class="price-card-header">
+            <div>
+              <div class="price-card-title">GRAFOSCOPIA E DOCUMENTOSCOPIA</div>
+              <div class="price-subtitle">Formação GRAFODOC Perito Pro</div>
+            </div>
+            <span class="price-card-badge">Mais Completo</span>
+          </div>
+          <div class="price-card-body">
+            <p class="price-prefix">de R$ 1.899,99 por</p>
+            <div class="price-main">12x R$ 82,70</div>
+            <p class="price-full">no cartão ou <strong>R$ 799,99</strong> à vista</p>
+            <div class="price-savings">
+              <span>Comprando os 2 cursos separados: <s>R$ 999,98</s></span>
+              <span>Na formação completa você <strong>economiza R$ 199,99</strong></span>
+            </div>
+            <div class="price-divider"></div>
+            <ul class="price-features">
+              <li>Os 2 cursos: Grafoscopia + Documentoscopia</li>
+              <li>Análise Forense de Documentos completa</li>
+              <li>Software exclusivo com IA incluído</li>
+              <li>Acesso por 360 dias via app</li>
+              <li>Certificado de 160 horas ao final</li>
+              <li>Pagamento 100% seguro</li>
+            </ul>
+            <a href="https://pay.herospark.com/formacao-grafo-doc-perito-pro-503736" class="btn-primary">
+              Quero a Formação Completa <span class="arr">→</span>
+            </a>
+            <p class="price-note">Curso 100% Online · Plataforma acessível para todos</p>
+          </div>
         </div>
       </div>
     </div>
